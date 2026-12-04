@@ -14,21 +14,11 @@ if (!obj || !ua.includes("Locket")) {
     obj.Attention = "Chúc mừng bạn! Vui lòng không sử dụng chúng dưới mục đích thương mại!";
     obj.entries = obj.entries || {};
 
-    function parseJsonEntry(key, fallback) {
-        try {
-            if (!obj.entries[key]) return fallback;
-            var parsed = typeof obj.entries[key] === "string" ? JSON.parse(obj.entries[key]) : obj.entries[key];
-            return parsed && typeof parsed === "object" ? parsed : fallback;
-        } catch (e) {
-            return fallback;
-        }
-    }
-
     // ============================================================
     // 1. CẤU HÌNH GOLD, FEATURE GATES & PAYWALL
     // ============================================================
     Object.assign(obj.entries, {
-        feature_gates: JSON.stringify(Object.assign(parseJsonEntry("feature_gates", {}), {
+        feature_gates: JSON.stringify({
             app_icon_picker: "enabled",
             camera_roll: "enabled",
             camera_theme: "enabled",
@@ -44,15 +34,15 @@ if (!obj || !ua.includes("Locket")) {
             camera_filter_sheet: "enabled",
             streak_recovery: "enabled",
             streak_reminders: "enabled",
-        })),
-        upsell_features: JSON.stringify(Object.assign(parseJsonEntry("upsell_features", {}), {
+        }),
+        upsell_features: JSON.stringify({
             app_icon_picker: true,
             camera_roll: true,
             camera_theme: true,
             locket_views: true,
             remove_ads: true,
             custom_widget_frames: true
-        })),
+        }),
         paywall_presentation_config: JSON.stringify({
             uid: "paywall_testflight",
             onboarding: false,
@@ -425,32 +415,89 @@ if (!obj || !ua.includes("Locket")) {
     // ============================================================
     // 8. OVERLAY & CUSTOM CAPTIONS
     // ============================================================
-    var serverDynamicCaptions = parseJsonEntry("overlay_dynamic_captions", []);
-    var defaultDynamicCaptions = [
-        "standard", "poll", "color_palette", "review", "music", "location",
-        "weather", "time", "streak", "star_sign", "quote", "breaking_news",
-        "party_time", "locket_count", "good_morning", "goodnight", "ootd",
-        "miss_you", "custom", "halloween_2026"
+    var lnnLiveHeadlines = [
+        "LNN LIVE: Hôm nay nhìn bạn hơi bị xinh",
+        "LNN LIVE: Cảnh báo thiếu vitamin tiền",
+        "LNN LIVE: Đang nạp lại năng lượng sống",
+        "LNN LIVE: Tin nóng: Vẫn chưa muốn đi ngủ",
+        "LNN LIVE: Thời tiết đẹp để đi trốn",
+        "LNN LIVE: Phát hiện một chiếc ảnh cực keo",
+        "LNN LIVE: Nhịp sống hối hả nhưng vẫn chill",
+        "LNN LIVE: Cần một ly trà sữa giải nhiệt ngay",
+        "LNN LIVE: Mức độ dễ thương vượt ngưỡng quy định",
+        "LNN LIVE: Vừa check-in nhẹ cho bạn bè đỡ nhớ",
+        "LNN LIVE: Bản tin tối: Lại đói bụng nữa rồi",
+        "LNN LIVE: Cập nhật nhanh: Hôm nay ổn áp nha",
+        "LNN LIVE: Tin độc quyền phát từ hiện trường",
+        "LNN LIVE: Nhiệm vụ hôm nay: Sống chill hết mình"
     ];
-    var mergedDynamicCaptions = Array.from(new Set([
-        ...(Array.isArray(serverDynamicCaptions) ? serverDynamicCaptions : []),
-        ...defaultDynamicCaptions
-    ]));
-    var defaultGeneralItems = [
-        { overlay_id: "caption:standard", source: "local", caption: { type: "standard" }, sort_order: 0 },
-        { overlay_id: "caption:poll", source: "local", caption: { type: "poll" }, sort_order: 1 },
-        { overlay_id: "caption:color_palette", source: "local", caption: { type: "color_palette" }, sort_order: 2 },
-        { overlay_id: "caption:review", source: "local", caption: { type: "review" }, sort_order: 3 },
-        { overlay_id: "caption:music", source: "local", caption: { type: "music" }, sort_order: 4 },
-        { overlay_id: "caption:location", source: "local", caption: { type: "location" }, sort_order: 5 },
-        { overlay_id: "caption:weather", source: "local", caption: { type: "weather" }, sort_order: 6 },
-        { overlay_id: "caption:time", source: "local", caption: { type: "time" }, sort_order: 7 },
-        { overlay_id: "caption:streak", source: "local", caption: { type: "streak" }, sort_order: 8 },
-        { overlay_id: "caption:star_sign", source: "local", caption: { type: "star_sign" }, sort_order: 9 },
-        { overlay_id: "caption:quote", source: "local", caption: { type: "quote" }, sort_order: 10 },
-        { overlay_id: "caption:breaking_news", source: "local", caption: { type: "breaking_news" }, sort_order: 11 },
+    var lnnLiveStyles = [
+        { colors: ["#B91C1C", "#DC2626"], icon: { data: "dot.radiowaves.left.and.right", type: "sf_symbol", color: "#FFFFFF" } },
+        { colors: ["#991B1B", "#EF4444"], icon: { data: "🔴", type: "emoji" } },
+        { colors: ["#1E293B", "#DC2626"], icon: { data: "dot.radiowaves.left.and.right", type: "sf_symbol", color: "#FFFFFF" } }
     ];
-    var customOverlaySections = [
+    function pickRandomLnnLiveItems(headlines, styles, count) {
+        var pool = headlines.slice();
+        for (var i = pool.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = pool[i];
+            pool[i] = pool[j];
+            pool[j] = tmp;
+        }
+        var items = [];
+        for (var k = 0; k < Math.min(count, pool.length); k++) {
+            var style = styles[k % styles.length];
+            items.push({
+                overlay_id: "caption:lnn_live_" + (k + 1),
+                source: "remote",
+                caption: {
+                    background: { colors: style.colors },
+                    icon: style.icon,
+                    max_lines: 1,
+                    text: pool[k],
+                    text_color: "#FFFFFF",
+                    type: "static_content"
+                }
+            });
+        }
+        return items;
+    }
+
+    Object.assign(obj.entries, {
+        overlay_navigator_enabled: "true",
+        overlays_v2_config: JSON.stringify({ suggestions_enabled: true }),
+
+        captions_enabled: "true",
+        music_caption_enabled: "true",
+        music_caption_song_preview_enabled: "true",
+        link_caption_link_enabled: "true",
+        overlay_dynamic_captions: JSON.stringify([
+            "standard", "poll", "color_palette", "review", "music", "location",
+            "weather", "time", "streak", "star_sign", "party_time", "locket_count",
+            "good_morning", "goodnight", "ootd", "miss_you", "custom", "halloween_2026"
+        ]),
+        overlay_items: JSON.stringify([
+            {
+                section: "🎨 General",
+                items: [
+                    { overlay_id: "caption:standard", source: "local", caption: { type: "standard" }, sort_order: 0 },
+                    { overlay_id: "caption:poll", source: "local", caption: { type: "poll" }, sort_order: 1 },
+                    { overlay_id: "caption:color_palette", source: "local", caption: { type: "color_palette" }, sort_order: 2 },
+                    { overlay_id: "caption:review", source: "local", caption: { type: "review" }, sort_order: 3 },
+                    { overlay_id: "caption:music", source: "local", caption: { type: "music" }, sort_order: 4 },
+                    { overlay_id: "caption:location", source: "local", caption: { type: "location" }, sort_order: 5 },
+                    { overlay_id: "caption:weather", source: "local", caption: { type: "weather" }, sort_order: 6 },
+                    { overlay_id: "caption:time", source: "local", caption: { type: "time" }, sort_order: 7 },
+                    { overlay_id: "caption:streak", source: "local", caption: { type: "streak" }, sort_order: 8 },
+                    { overlay_id: "caption:star_sign", source: "local", caption: { type: "star_sign" }, sort_order: 9 },
+                    { overlay_id: "caption:quote", source: "local", caption: { type: "quote" }, sort_order: 10 },
+                    { overlay_id: "caption:breaking_news", source: "local", caption: { type: "breaking_news" }, sort_order: 11 },
+                ]
+            },
+            {
+                section: "📺 LNN LIVE",
+                items: pickRandomLnnLiveItems(lnnLiveHeadlines, lnnLiveStyles, 3)
+            },
             {
                 section: "🎨 Holiday Caption",
                 items: [
@@ -784,86 +831,7 @@ if (!obj || !ua.includes("Locket")) {
                     { overlay_id: "caption:tuyen_duong", source: "remote", caption: { background: { colors: ["#D94A77", "#B82D59"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol", color: "#FFFFFF" }, max_lines: 1, text: "Locket tuyên dương bạn cute", text_color: "#FFFFFF", type: "static_content" } },
                 ]
             },
-        ];
-
-    function mergeOverlayItems(serverSections, fallbackGeneral, extraSections) {
-        if (!Array.isArray(serverSections) || serverSections.length === 0) {
-            return [{ section: "🎨 General", items: fallbackGeneral }, ...extraSections];
-        }
-        var serverItemsById = {};
-        var serverGeneralSection = null;
-        var otherServerSections = [];
-        for (var i = 0; i < serverSections.length; i++) {
-            var sec = serverSections[i];
-            if (!sec || !Array.isArray(sec.items)) continue;
-            for (var j = 0; j < sec.items.length; j++) {
-                var it = sec.items[j];
-                if (it && it.overlay_id) serverItemsById[it.overlay_id] = it;
-            }
-            if (!serverGeneralSection && typeof sec.section === "string" && /general/i.test(sec.section)) {
-                serverGeneralSection = sec;
-            } else {
-                otherServerSections.push(sec);
-            }
-        }
-        var usedIds = new Set();
-        var generalItems = [];
-        if (serverGeneralSection) {
-            for (var k = 0; k < serverGeneralSection.items.length; k++) {
-                var gItem = serverGeneralSection.items[k];
-                if (gItem && gItem.overlay_id && !usedIds.has(gItem.overlay_id)) {
-                    usedIds.add(gItem.overlay_id);
-                    generalItems.push(gItem);
-                }
-            }
-        }
-        for (var m = 0; m < fallbackGeneral.length; m++) {
-            var fItem = fallbackGeneral[m];
-            if (!usedIds.has(fItem.overlay_id)) {
-                usedIds.add(fItem.overlay_id);
-                generalItems.push(serverItemsById[fItem.overlay_id] || fItem);
-            }
-        }
-        var result = [{
-            section: serverGeneralSection ? serverGeneralSection.section : "🎨 General",
-            items: generalItems
-        }];
-        for (var s = 0; s < otherServerSections.length; s++) {
-            var sSec = otherServerSections[s];
-            var kept = [];
-            for (var t = 0; t < sSec.items.length; t++) {
-                var sItem = sSec.items[t];
-                if (sItem && sItem.overlay_id && !usedIds.has(sItem.overlay_id)) {
-                    usedIds.add(sItem.overlay_id);
-                    kept.push(sItem);
-                }
-            }
-            if (kept.length > 0) result.push({ section: sSec.section, items: kept });
-        }
-        for (var c = 0; c < extraSections.length; c++) {
-            var cSec = extraSections[c];
-            var cKept = [];
-            for (var d = 0; d < cSec.items.length; d++) {
-                var cItem = cSec.items[d];
-                if (cItem && cItem.overlay_id && !usedIds.has(cItem.overlay_id)) {
-                    usedIds.add(cItem.overlay_id);
-                    cKept.push(cItem);
-                }
-            }
-            if (cKept.length > 0) result.push({ section: cSec.section, items: cKept });
-        }
-        return result;
-    }
-
-    Object.assign(obj.entries, {
-        overlay_navigator_enabled: "true",
-        overlays_v2_config: JSON.stringify(Object.assign(parseJsonEntry("overlays_v2_config", {}), { suggestions_enabled: true })),
-        captions_enabled: "true",
-        music_caption_enabled: "true",
-        music_caption_song_preview_enabled: "true",
-        link_caption_link_enabled: "true",
-        overlay_dynamic_captions: JSON.stringify(mergedDynamicCaptions),
-        overlay_items: JSON.stringify(mergeOverlayItems(parseJsonEntry("overlay_items", []), defaultGeneralItems, customOverlaySections))
+        ])
     });
 
     $done({ body: JSON.stringify(obj) });
