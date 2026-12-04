@@ -415,54 +415,6 @@ if (!obj || !ua.includes("Locket")) {
     // ============================================================
     // 8. OVERLAY & CUSTOM CAPTIONS
     // ============================================================
-    var lnnLiveHeadlines = [
-        "LNN LIVE: Hôm nay nhìn bạn hơi bị xinh",
-        "LNN LIVE: Cảnh báo thiếu vitamin tiền",
-        "LNN LIVE: Đang nạp lại năng lượng sống",
-        "LNN LIVE: Tin nóng: Vẫn chưa muốn đi ngủ",
-        "LNN LIVE: Thời tiết đẹp để đi trốn",
-        "LNN LIVE: Phát hiện một chiếc ảnh cực keo",
-        "LNN LIVE: Nhịp sống hối hả nhưng vẫn chill",
-        "LNN LIVE: Cần một ly trà sữa giải nhiệt ngay",
-        "LNN LIVE: Mức độ dễ thương vượt ngưỡng quy định",
-        "LNN LIVE: Vừa check-in nhẹ cho bạn bè đỡ nhớ",
-        "LNN LIVE: Bản tin tối: Lại đói bụng nữa rồi",
-        "LNN LIVE: Cập nhật nhanh: Hôm nay ổn áp nha",
-        "LNN LIVE: Tin độc quyền phát từ hiện trường",
-        "LNN LIVE: Nhiệm vụ hôm nay: Sống chill hết mình"
-    ];
-    var lnnLiveStyles = [
-        { colors: ["#B91C1C", "#DC2626"], icon: { data: "dot.radiowaves.left.and.right", type: "sf_symbol", color: "#FFFFFF" } },
-        { colors: ["#991B1B", "#EF4444"], icon: { data: "🔴", type: "emoji" } },
-        { colors: ["#1E293B", "#DC2626"], icon: { data: "dot.radiowaves.left.and.right", type: "sf_symbol", color: "#FFFFFF" } }
-    ];
-    function pickRandomLnnLiveItems(headlines, styles, count) {
-        var pool = headlines.slice();
-        for (var i = pool.length - 1; i > 0; i--) {
-            var j = Math.floor(Math.random() * (i + 1));
-            var tmp = pool[i];
-            pool[i] = pool[j];
-            pool[j] = tmp;
-        }
-        var items = [];
-        for (var k = 0; k < Math.min(count, pool.length); k++) {
-            var style = styles[k % styles.length];
-            items.push({
-                overlay_id: "caption:lnn_live_" + (k + 1),
-                source: "remote",
-                caption: {
-                    background: { colors: style.colors },
-                    icon: style.icon,
-                    max_lines: 1,
-                    text: pool[k],
-                    text_color: "#FFFFFF",
-                    type: "static_content"
-                }
-            });
-        }
-        return items;
-    }
-
     Object.assign(obj.entries, {
         overlay_navigator_enabled: "true",
         overlays_v2_config: JSON.stringify({ suggestions_enabled: true }),
@@ -493,10 +445,6 @@ if (!obj || !ua.includes("Locket")) {
                     { overlay_id: "caption:quote", source: "local", caption: { type: "quote" }, sort_order: 10 },
                     { overlay_id: "caption:breaking_news", source: "local", caption: { type: "breaking_news" }, sort_order: 11 },
                 ]
-            },
-            {
-                section: "📺 LNN LIVE",
-                items: pickRandomLnnLiveItems(lnnLiveHeadlines, lnnLiveStyles, 3)
             },
             {
                 section: "🎨 Holiday Caption",
