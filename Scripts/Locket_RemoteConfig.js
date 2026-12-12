@@ -58,8 +58,9 @@ if (!obj || !ua.includes("Locket")) {
             title: "Lên Locket Gold rồi đó 😎",
             feature_set: [
                 {
-                    title: "Nhớ follow kênh tiktok @CaoQuocKhanh ✨",
-                    body: "Một follow của bạn, một niềm vui của mình 💛"
+                    title: "Nhớ follow Instagram @qkhanh.0802 ✨",
+                    body: "Một follow của bạn, một niềm vui của mình 💛",
+                    imageURL: "https://ibb.co/27nbgS0S",
                 }
             ],
             primary_button_title: "Xong rồi nhé!",
@@ -73,7 +74,7 @@ if (!obj || !ua.includes("Locket")) {
         lunar_new_year_app_icon_enabled: "true",
         settings_instagram_url: "https://www.instagram.com/qkhanh0802/",
         settings_tiktok_url: "https://tiktok.com/@_qkhanh0802",
-        star_sign_caption_image_url: "https://storage.googleapis.com/locket-public/overlays/star_signs",
+        star_sign_caption_image_url: "https://ibb.co/27nbgS0S",
     });
 
     // ============================================================
@@ -104,14 +105,14 @@ if (!obj || !ua.includes("Locket")) {
     // ============================================================
     // 3. CAMERA, VIDEO, FILTERS & UPLOAD QUALITY
     // ============================================================
-    var filter_groups = [
-        { id: "group_mischief", title: { en: "Hài hước" }, filter_ids: ["okay_wig", "influencer", "looks_maxxing", "toothless"] },
-        { id: "group_appearance", title: { en: "Ngoại hình" }, filter_ids: ["bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns", "tatted", "mohawk", "braces", "bye_brows"] },
-        { id: "group_event", title: { en: "Sự kiện" }, filter_ids: ["slimed", "princess", "disco_lights", "cash_money", "happy_birthday"] },
-        { id: "group_cute", title: { en: "Dễ thương" }, filter_ids: ["cutesy", "sticker_face", "flower_crown", "love_bug"] },
-        { id: "group_costume", title: { en: "Trang phục" }, filter_ids: ["wedding", "cowboy_cowgirl", "giraffe", "clown"] },
-        { id: "group_holiday", title: { en: "Ngày lễ" }, filter_ids: ["easter_bunney_cutout", "easter_chick_cutout", "bearded", "leprechaun", "lucky_face", "elf_cutout", "santa_cutout", "frosty"] },
-    ];
+    // var filter_groups = [
+    //     { id: "group_mischief", title: { en: "Hài hước" }, filter_ids: ["okay_wig", "influencer", "looks_maxxing", "toothless"] },
+    //     { id: "group_appearance", title: { en: "Ngoại hình" }, filter_ids: ["bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns", "tatted", "mohawk", "braces", "bye_brows"] },
+    //     { id: "group_event", title: { en: "Sự kiện" }, filter_ids: ["slimed", "princess", "disco_lights", "cash_money", "happy_birthday"] },
+    //     { id: "group_cute", title: { en: "Dễ thương" }, filter_ids: ["cutesy", "sticker_face", "flower_crown", "love_bug"] },
+    //     { id: "group_costume", title: { en: "Trang phục" }, filter_ids: ["wedding", "cowboy_cowgirl", "giraffe", "clown"] },
+    //     { id: "group_holiday", title: { en: "Ngày lễ" }, filter_ids: ["easter_bunney_cutout", "easter_chick_cutout", "bearded", "leprechaun", "lucky_face", "elf_cutout", "santa_cutout", "frosty"] },
+    // ];
     Object.assign(obj.entries, {
         camera: JSON.stringify({
             gold_max_duration: 60.0,
@@ -141,37 +142,37 @@ if (!obj || !ua.includes("Locket")) {
             widget_playback: true,
             widget_looping_mode: "unseen"
         }),
-        camera_filter_config: JSON.stringify({
-            allows_custom_filters: true,
-            show_filter_button: true,
-            sheet_enabled: true,
-            open_sheet_immediately: true,
-            // reference_image_attachment_enabled: true,
-            sheet_filters: filter_groups,
-            filter_groups: filter_groups,
-            picker_filters: [
-                // Hài hước
-                "okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows",
-                // Ngoại hình
-                "bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns",
-                "tatted", "mohawk", "braces",
-                // Sự kiện
-                "slimed", "princess", "disco_lights", "cash_money",
-                "happy_birthday",
-                // Dễ thương
-                "cutesy", "sticker_face", "flower_crown", "love_bug",
-                // Trang phục
-                "wedding", "cowboy_cowgirl", "giraffe", "clown",
-                // Ngày lễ
-                "easter_bunney_cutout", "easter_chick_cutout", "bearded", "leprechaun", "lucky_face",
-                "elf_cutout", "santa_cutout", "frosty",
-            ],
-            remote_filters: [],
-            // promo: JSON.stringify({
-            //     uid: "us_rollout",
-            //     title: { en: "Tạo diện mạo >,<" }
-            // }),
-        }),
+        // camera_filter_config: JSON.stringify({
+        //     allows_custom_filters: true,
+        //     show_filter_button: true,
+        //     sheet_enabled: true,
+        //     open_sheet_immediately: true,
+        //     // reference_image_attachment_enabled: true,
+        //     sheet_filters: filter_groups,
+        //     filter_groups: filter_groups,
+        //     picker_filters: [
+        //         // Hài hước
+        //         "okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows",
+        //         // Ngoại hình
+        //         "bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns",
+        //         "tatted", "mohawk", "braces",
+        //         // Sự kiện
+        //         "slimed", "princess", "disco_lights", "cash_money",
+        //         "happy_birthday",
+        //         // Dễ thương
+        //         "cutesy", "sticker_face", "flower_crown", "love_bug",
+        //         // Trang phục
+        //         "wedding", "cowboy_cowgirl", "giraffe", "clown",
+        //         // Ngày lễ
+        //         "easter_bunney_cutout", "easter_chick_cutout", "bearded", "leprechaun", "lucky_face",
+        //         "elf_cutout", "santa_cutout", "frosty",
+        //     ],
+        //     remote_filters: [],
+        //     // promo: JSON.stringify({
+        //     //     uid: "us_rollout",
+        //     //     title: { en: "Tạo diện mạo >,<" }
+        //     // }),
+        // }),
         camera_filter_fetch_cache_max_age_seconds: "0",
         capture_classification_config: JSON.stringify({ detection: true, debug_caption: false, expanded_sheet_legacy_support: true, display_reaction_suggestions: true }),
         camera_roll_preview_enabled: "true",
@@ -484,7 +485,7 @@ if (!obj || !ua.includes("Locket")) {
                     // { overlay_id: "caption:vu", source: "remote", caption: { background: { colors: ["#FFB6C1", "#FF69B4", "#FFC0CB"] }, icon: { data: "crown.fill", type: "sf_symbol", color: "#183153" }, max_lines: 1, text: "Vũ Bá Khí", text_color: "#183153", type: "static_content" } },
                     { overlay_id: "caption:ab", source: "remote", caption: { background: { colors: ["#FFD6A5", "#FFF1A8", "#FFC4D6"] }, max_lines: 1, text: "Chiến mã AB 🐎", text_color: "#633B24", type: "static_content" } },
                     { overlay_id: "caption:tuat", source: "remote", caption: { background: { colors: ["#2C1A0E", "#5D4037", "#D7A86E"] }, icon: { data: "🐕", type: "emoji" }, max_lines: 1, text: "My Pet", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:snake_vibes", source: "remote", caption: { background: { colors: ["#2E7D32", "#66BB6A"] }, icon: { data: "🐍", type: "emoji" }, max_lines: 1, text: "Snake Vibes", localized_text: { en: "Snake Vibes", vi: "Chất rắn" }, text_color: "#FFFFFFE6", type: "static_content" } },
+                    { overlay_id: "caption:snake_vibes", source: "remote", caption: { background: { colors: ["#2E7D32", "#66BB6A"] }, icon: { data: "🐍", type: "emoji" }, max_lines: 1, text: "Snake Vibes", localized_text: { en: "Snake Vibes", vi: "Rắn độc" }, text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:du_an_ma", source: "remote", caption: { background: { colors: ["#263238", "#455A64"] }, icon: { data: "👻", type: "emoji" }, max_lines: 1, text: "dự án ma", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:love_vietnam", source: "remote", alt_text: "Tôi yêu Việt Nam", caption: { background: { image: { type: "image", data: "star_sign_background", source: "local" }, colors: ["#DA251D", "#DA251D"] }, icon: { type: "image", data: "https://storage.googleapis.com/locket-public/journal_calendar_assets/holiday_indicators/valentines_indicator%403x.png", source: "url" }, max_lines: 1, text: "Tôi yêu Việt Nam", text_color: "#FFFF00", type: "static_content" } },
                     { overlay_id: "caption:film_diary", source: "remote", alt_text: "Một ngày rất chill", caption: { background: { image: { type: "image", data: "https://public.locketcamera.com/locket-public/gold_promos/gold_promo_camera_roll.png", source: "url" }, colors: ["#D2B48C", "#8B4513"] }, icon: { type: "image", data: "https://public.locketcamera.com/locket-public/journal_calendar_assets/holiday_indicators/st_patricks_indicator%403x.png", source: "url" }, max_lines: 1, text: "Một ngày rất chill", text_color: "#FFFDD0", type: "static_content" } },
@@ -515,7 +516,7 @@ if (!obj || !ua.includes("Locket")) {
                     { overlay_id: "caption:dang_ban_tuong_tu", source: "remote", caption: { background: { colors: ["#1A2980", "#26D0CE"] }, icon: { data: "💭", type: "emoji" }, max_lines: 1, text: "Đang bận tương tư", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:mac_bay_tinh_yeu", source: "remote", caption: { background: { colors: ["#EE9CA7", "#FFDDE1"] }, icon: { data: "💘", type: "emoji" }, max_lines: 1, text: "Mắc bẫy tình yêu", text_color: "#000000E6", type: "static_content" } },
                     { overlay_id: "caption:minh_cuoi_nhau", source: "remote", caption: { background: { colors: ["#F0B8CD", "#F7D4DF", "#E7C9EF"] }, icon: { data: "💍", type: "emoji" }, max_lines: 1, text: "hông ấy mình cưới nhau đi", text_color: "#70465B", type: "static_content" } },
-                    { overlay_id: "caption:thuy_ha", source: "remote", caption: { background: { colors: ["#F0B8CD", "#F7D4DF", "#E7C9EF"] }, icon: { data: "🎀", type: "emoji" }, max_lines: 1, text: "Thúy Hà cutee", text_color: "#70465B", type: "static_content" } },
+                    // { overlay_id: "caption:thuy_ha", source: "remote", caption: { background: { colors: ["#F0B8CD", "#F7D4DF", "#E7C9EF"] }, icon: { data: "🎀", type: "emoji" }, max_lines: 1, text: "Thúy Hà cutee", text_color: "#70465B", type: "static_content" } },
                     { overlay_id: "caption:wedding_time", source: "remote", caption: { background: { colors: ["#FFE4E1", "#E73C7E"] }, icon: { data: "💍", type: "emoji" }, max_lines: 1, text: "Wedding Time!", localized_text: { en: "Wedding Time!", vi: "Đám cưới nè!" }, text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:dating_time", source: "remote", caption: { background: { colors: ["#E91E63", "#F44336"] }, icon: { data: "💕", type: "emoji" }, max_lines: 1, text: "Dating Time!", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:tuong_love_hoa_ra_lop", source: "remote", caption: { background: { colors: ["#C9184A", "#FF4D6D", "#FFB3C6"] }, icon: { data: "❤️‍🩹", type: "emoji" }, max_lines: 1, text: "Tưởng love hoá ra lốp", text_color: "#64152F", type: "static_content" } },
