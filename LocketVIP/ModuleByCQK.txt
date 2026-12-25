@@ -1,6 +1,6 @@
-#!name= Locketgoldbyanhtu4n
-#!desc= Mô phỏng các chức năng
-#!TIKTOK: Locketgoldbyanhtu4n
+#!name= LocketGold VIP by Quoc Khanh
+#!desc= Module Up Gold VIP Locket
+#!IG: qkhanh.0802
 
 [Rule]
 # Chặn QUIC/UDP cho Locket
