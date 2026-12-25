@@ -505,22 +505,6 @@ if (!obj || !ua.includes("Locket")) {
             },
 
             {
-                section: "🎨 Cap này không hiển thị ở Locket người khác",
-                items: [
-                    { overlay_id: "caption:xanhhai", source: "remote", caption: { background: { image: { type: "image", data: "https://i.ibb.co/pjfPZTW4/02-purple-nebula.png", source: "url" }, colors: ["#3904B5", "#A542FD"] }, max_lines: 1, text: "CÀY GAME XUYÊN ĐÊM", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:xanhmot", source: "remote", caption: { background: { image: { type: "image", data: "https://i.ibb.co/4wXpcp1W/01-blue-arcane.png", source: "url" }, colors: ["#1740E7", "#00B9FD"] }, max_lines: 1, text: "ĐỘC QUYỀN LOCKET GOLD", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:golden_sunrise", source: "remote", caption: { background: { image: { type: "image", data: "https://i.ibb.co/zHmyqwCR/03-golden-sunrise.png", source: "url" }, colors: ["#EB9143", "#FED181"] }, max_lines: 1, text: "Bình minh rực rỡ ☀️", text_color: "#4A2506", type: "static_content" } },
-                    { overlay_id: "caption:emerald_forest", source: "remote", caption: { background: { image: { type: "image", data: "https://i.ibb.co/nNXHHVCw/04-emerald-forest.png", source: "url" }, colors: ["#166777", "#29D4A7"] }, max_lines: 1, text: "Rừng xanh mát mẻ 🌿", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:cyber_violet", source: "remote", caption: { background: { image: { type: "image", data: "https://i.ibb.co/LXhr8Ffk/05-cyber-violet.png", source: "url" }, colors: ["#4208C6", "#9249FC"] }, max_lines: 1, text: "Vibe tím cực cháy ⚡️", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:ice_crystal", source: "remote", caption: { background: { image: { type: "image", data: "https://i.ibb.co/sJCjBd4z/06-ice-crystal.png", source: "url" }, colors: ["#2D6DFD", "#6BBFFC"] }, max_lines: 1, text: "Lạnh giá đóng băng ❄️", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:crimson_flame", source: "remote", caption: { background: { image: { type: "image", data: "https://i.ibb.co/2YcD7dJq/07-crimson-flame.png", source: "url" }, colors: ["#69061B", "#FB392F"] }, max_lines: 1, text: "Fighting Khánh ơi 🔥", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:cherry_blossom", source: "remote", caption: { background: { image: { type: "image", data: "https://i.ibb.co/VYzrr3NZ/08-cherry-blossom.png", source: "url" }, colors: ["#D563B2", "#FEA7D7"] }, max_lines: 1, text: "Mùa hoa anh đào 🌸", text_color: "#5C1642", type: "static_content" } },
-                    { overlay_id: "caption:cosmic_planets", source: "remote", caption: { background: { image: { type: "image", data: "https://i.ibb.co/BV0knr8g/09-cosmic-planets.png", source: "url" }, colors: ["#051A73", "#C53ED8"] }, max_lines: 1, text: "Lạc vào vũ trụ 🪐", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:aqua_waves", source: "remote", caption: { background: { image: { type: "image", data: "https://i.ibb.co/mFNxtSKC/10-aqua-waves.png", source: "url" }, colors: ["#0074DB", "#12D2F8"] }, max_lines: 1, text: "Sóng biển xanh 🌊", text_color: "#FFFFFFE6", type: "static_content" } },
-                ]
-            },
-
-            {
                 section: "🎨 Tình yêu & Thả thính 💕",
                 items: [
                     { overlay_id: "caption:em_nho_anhh", source: "remote", caption: { background: { colors: ["#FF6B81", "#FF8E9E", "#FFB3C6"] }, icon: { data: "🥺", type: "emoji" }, max_lines: 1, text: "em nhớ anhh", text_color: "#8C1938", type: "static_content" } },
