@@ -50,16 +50,16 @@ if (ua.includes("Locket")) {
             tag: "LOCKET GOLD",
             tag_gradient: true,
             tag_style: "gold_gradient",
-            title: "Chúc mừng bạn đã cập nhật Locket Gold",
+            title: "Đã update Locket Gold",
             feature_set: [
                 {
                     title: "Bản LocketGold Mod By Cao Quoc Khanh",
-                    body: "Nhớ follow Instagram @qkhanh.0802 ✨",
+                    body: "Nhớ follow Instagram @qkhanh.0802. Đây là bản share free by Cao Quoc Khanh ✨",
                     imageURL: "https://i.ibb.co/QFP2BBG7/Gemini-Generated-Image-9d6d3a8d29bcb0c0.png"
                 
                 }
             ],
-            primary_button_title: "done",
+            primary_button_title: "Được rồi!",
             campaign: "locket_gold_welcome_v3",
             start_at: "2006-02-08T00:00:00",
             end_at: "2099-12-31T23:59:59",
